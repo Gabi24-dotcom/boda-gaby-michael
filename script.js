@@ -64,19 +64,16 @@ const mensajeInvitacion = document.querySelector("#mensaje-invitacion");
 
 let modalidadInvitacion = "";
 let acompananteAsignado = "";
+let intentoConsulta = 0;
+let temporizadorConsulta;
 
-if (!codigoInvitacion) {
-    nombreInvitado.textContent = "Invitación no identificada";
-    mensajeInvitacion.textContent =
-        "Por favor, utiliza el enlace personal que recibiste.";
+function procesarInvitacion(datos) {
+    clearTimeout(temporizadorConsulta);
 
-} else {
-
-window.recibirInvitacion = function(datos) {
-
-    if (datos.error) {
+    if (!datos || datos.error) {
         nombreInvitado.textContent = "Invitación no encontrada";
-        mensajeInvitacion.textContent = datos.error;
+        mensajeInvitacion.textContent =
+            datos?.error || "No pudimos recuperar los datos de tu invitación.";
         return;
     }
 
@@ -85,57 +82,42 @@ window.recibirInvitacion = function(datos) {
 
     nombreInvitado.textContent = datos.invitado;
 
-    // Mostrar información según la modalidad
     if (modalidadInvitacion === "Definido") {
-
         if (acompananteAsignado.toLowerCase() === "sin acompañante") {
-            mensajeInvitacion.textContent =
-                "Esta invitación es personal.";
+            mensajeInvitacion.textContent = "Esta invitación es personal.";
 
             const opcionAmbos = respuesta.querySelector('option[value="Ambos"]');
 
             if (opcionAmbos) {
                 opcionAmbos.remove();
             }
-
         } else {
             mensajeInvitacion.textContent =
                 "Tu invitación incluye a " + acompananteAsignado + ".";
         }
-
     } else if (modalidadInvitacion === "Puede elegir") {
-
         mensajeInvitacion.textContent =
             "Puedes elegir a tu acompañante y escribir su nombre al confirmar.";
     }
 
-    // Comprobar si ya existe una respuesta
     const respuestaGuardada = datos.respuestaRegistrada;
 
-    if (
-        respuestaGuardada &&
-        respuestaGuardada !== "Pendiente"
-    ) {
+    if (respuestaGuardada && respuestaGuardada !== "Pendiente") {
         respuesta.value = respuestaGuardada;
         respuesta.disabled = true;
-
         nombreAcompanante.disabled = true;
 
         const botonEnviar = formulario.querySelector("button[type='submit']");
         botonEnviar.disabled = true;
 
         const acompananteRegistrado =
-            datos.nombreAcompananteRegistrado ||
-            acompananteAsignado;
+            datos.nombreAcompananteRegistrado || acompananteAsignado;
 
         const tieneAcompanante =
             respuestaGuardada === "Ambos" &&
             modalidadInvitacion === "Puede elegir";
 
-        campoAcompanante.classList.toggle(
-            "oculto",
-            !tieneAcompanante
-        );
+        campoAcompanante.classList.toggle("oculto", !tieneAcompanante);
 
         if (tieneAcompanante) {
             nombreAcompanante.value = acompananteRegistrado;
@@ -146,28 +128,67 @@ window.recibirInvitacion = function(datos) {
                 "Tu confirmación ya fue registrada. " +
                 "Tu acompañante es " + acompananteRegistrado +
                 ". ¡Los esperamos con mucha ilusión!";
-
         } else if (respuestaGuardada === "Solo principal") {
             mensajeResultado.textContent =
                 "Tu respuesta ya fue registrada. ¡Gracias por confirmarnos!";
-
         } else {
             mensajeResultado.textContent =
                 "Hemos recibido tu respuesta. Sentimos que no puedas acompañarnos.";
         }
     }
-};
+}
 
+function consultarInvitacion() {
+    intentoConsulta++;
+
+    mensajeInvitacion.textContent = "Estamos preparando tu invitación...";
+
+    const nombreCallback = "recibirInvitacion_" + intentoConsulta;
+
+    window[nombreCallback] = function(datos) {
+        procesarInvitacion(datos);
+    };
 
     const consulta = document.createElement("script");
 
     consulta.src =
         URL_APPS_SCRIPT +
         "?codigo=" + encodeURIComponent(codigoInvitacion) +
-        "&callback=recibirInvitacion";
+        "&callback=" + nombreCallback +
+        "&t=" + Date.now();
+
+    consulta.onerror = function() {
+        clearTimeout(temporizadorConsulta);
+        consulta.remove();
+        manejarFalloConsulta();
+    };
 
     document.body.appendChild(consulta);
+
+    temporizadorConsulta = setTimeout(function() {
+        consulta.remove();
+        manejarFalloConsulta();
+    }, 12000);
 }
+
+function manejarFalloConsulta() {
+    if (intentoConsulta < 2) {
+        consultarInvitacion();
+    } else {
+        nombreInvitado.textContent = "Estamos teniendo dificultades";
+        mensajeInvitacion.textContent =
+            "No pudimos cargar tu invitación. Por favor, vuelve a intentarlo en unos momentos.";
+    }
+}
+
+if (!codigoInvitacion) {
+    nombreInvitado.textContent = "Invitación no identificada";
+    mensajeInvitacion.textContent =
+        "Por favor, utiliza el enlace personal que recibiste.";
+} else {
+    consultarInvitacion();
+}
+
 
 // Mostrar el campo del acompañante solo cuando sea necesario
 respuesta.addEventListener("change", function() {
