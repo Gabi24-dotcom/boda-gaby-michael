@@ -24,7 +24,7 @@ controlMusica.addEventListener("click", function() {
 boton.addEventListener("click", function () {
     sobre.classList.add("abierto");
         controlMusica.classList.remove("oculto");
-    musicaBoda.currentTime = 0;
+    musicaBoda.currentTime = 240;
 
 musicaBoda.play().catch(function(error) {
     console.log("No se pudo reproducir la música:", error);
