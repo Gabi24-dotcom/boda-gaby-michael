@@ -728,3 +728,51 @@ transition: transform 2s ease, opacity 1s ease;
     color: #8f704d;
     text-align: center;
 }
+/* Código de vestimenta */
+
+.vestimenta {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 45px 35px;
+    background: #fdfaf3;
+    border: 1px solid #c6aa83;
+    box-shadow: 0 5px 18px rgba(81, 67, 55, 0.12);
+    text-align: center;
+    color: #514337;
+}
+
+.vestimenta h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #8f704d;
+    font-weight: normal;
+}
+
+.vestimenta h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #a88b65;
+    margin: 25px 0;
+}
+
+.vestimenta p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.nota-vestimenta {
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 20px;
+    border-top: 1px solid #c6aa83;
+    border-bottom: 1px solid #c6aa83;
+}
+
+.nota-vestimenta p:first-child {
+    font-style: italic;
+    color: #8f704d;
+    font-size: 21px;
+}
