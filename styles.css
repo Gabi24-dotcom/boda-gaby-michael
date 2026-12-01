@@ -1,0 +1,730 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4eee3;
+    color: #514337;
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+}
+
+.portada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background:
+      radial-gradient(#e7ddcc 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.subtitulo {
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.sobre {
+    position: relative;
+    width: min(340px, 90vw);
+    height: 220px;
+    background: #e8d9c3;
+    border: 1px solid #b49b79;
+    box-shadow: 0 8px 25px #78634b33;
+    
+}
+
+.carta {
+    padding: 35px 15px;
+}
+
+.carta h1,
+.anuncio h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 52px;
+    font-weight: normal;
+    margin: 18px 0;
+    color: #8f704d;
+    text-shadow: 1px 1px 1px rgba(198, 170, 131, 0.35);
+}
+
+.sello {
+    background: #84694d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.oculto {
+    display: none;
+}
+
+.anuncio {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 55px 30px;
+    text-align: center;
+    background: #f8f1e6;
+    border: 1px solid #c6aa83;
+    box-shadow: 0 5px 20px rgba(81, 67, 55, 0.12);
+    position: relative;
+}
+.historia {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: #f8f1e6;
+    border: 1px solid #c6aa83;
+    box-shadow: 0 5px 20px rgba(81, 67, 55, 0.10);
+}
+
+.historia h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: normal;
+    color: #514337;
+    margin: 20px 0;
+}
+
+.historia p:not(.encabezado-carta) {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #514337;
+    margin: 20px auto;
+    max-width: 480px;
+}
+.ubicacion,
+.confirmacion {
+    padding: 75px 25px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.anuncio h2,
+section h2 {
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.ilustracion {
+    width: 100%;
+    max-width: 360px;
+    margin: 30px auto;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #84694d;
+    color: white;
+    text-decoration: none;
+}
+
+footer {
+    padding: 40px;
+    background: #e8d9c3;
+    font-style: italic;
+}
+
+.musica {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px;
+    border: none;
+    background: #84694d;
+    color: white;
+    border-radius: 30px;
+}
+
+/* SOLAPA DEL SOBRE */
+
+
+.solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    background: #c6aa83;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+/* CARTA */
+
+
+.carta {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 1;
+    padding: 35px 15px;
+    background: linear-gradient(
+        135deg,
+        #f8f0df,
+        #eadcc3
+    );
+    border: 1px solid #c6aa83;
+    box-shadow:
+        0 4px 12px rgba(81, 67, 55, 0.18),
+        inset 0 0 18px rgba(168, 139, 101, 0.12);
+    transition: transform 1s ease;
+    transform: translateY(100%);
+opacity: 0;
+transition: transform 1s ease, opacity 0.5s ease;
+}
+
+.carta::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(168, 139, 101, 0.55);
+    pointer-events: none;
+}
+
+
+/* SELLO CHAMPAÑA */
+
+.sello {
+    position: relative;
+    z-index: 4;
+    border: 1px solid #e8d9c3;
+    border-radius: 30px;
+    background: #c6aa83;
+    color: #514337;
+    box-shadow: 0 3px 8px #51433733;
+}
+.sobre.abierto .sello {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+/* ANIMACIÓN DE APERTURA */
+
+.sobre.abierto .solapa {
+    transform: rotateX(180deg);
+    backface-visibility: hidden;
+}
+
+.sobre.abierto .carta {
+    transform: translateY(-20px);
+    opacity: 1;
+}
+
+/* SELLO DE LACRE CHAMPAÑA */
+
+.sello {
+    position: absolute;
+    z-index: 5;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 76px;
+    height: 76px;
+    padding: 0;
+
+    border-radius: 50%;
+    border: 2px solid #e8d6b5;
+
+    background:
+        radial-gradient(circle at 35% 30%,
+        #ead9b7, #c6aa83 65%, #a88b65);
+
+    color: #66513a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 600;
+
+    box-shadow:
+        0 4px 8px #51433733,
+        inset 0 2px 5px #fff6;
+
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.sello span {
+    font-family: 'Great Vibes', cursive;
+    font-size: 19px;
+}
+
+.sello:hover {
+    transform: translateX(-50%) scale(1.08);
+    box-shadow: 0 6px 14px #51433744;
+}
+.ornamento {
+    color: #a88b65;
+    font-size: 32px;
+    line-height: 1;
+    margin: 8px 0 15px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(168, 139, 101, 0.25);
+}
+.encabezado-carta {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a88b65;
+    margin-bottom: 20px;
+}
+
+.frase-carta {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #514337;
+    margin: 15px 5px;
+}
+.despedida-carta {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #514337;
+    margin-top: 15px;
+}
+.mensaje-boda {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #514337;
+    max-width: 450px;
+    margin: 25px auto;
+}
+
+.invitacion-final {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #a88b65;
+    margin-top: 30px;
+}
+.fecha-boda {
+    margin: 45px auto 10px;
+    padding: 25px 10px;
+    max-width: 350px;
+    border-top: 1px solid #c6aa83;
+    border-bottom: 1px solid #c6aa83;
+    text-align: center;
+}
+
+.fecha-etiqueta {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #a88b65;
+}
+
+.fecha-linea {
+    width: 55px;
+    border-top: 1px solid #a88b65;
+    margin: 18px auto;
+}
+
+.fecha-dia {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    letter-spacing: 4px;
+    color: #514337;
+    margin: 10px 0;
+}
+
+.fecha-lugar {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: #8f704d;
+}
+.hora-llegada {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: #8f704d;
+    margin: 15px 0 25px;
+}
+
+.lugar-boda {
+    border-top: 1px solid rgba(198, 170, 131, 0.5);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.lugar-boda p:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    color: #514337;
+    margin-bottom: 5px;
+}
+
+.lugar-boda p:last-child {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #8f704d;
+}
+.galeria {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 35px auto;
+}
+
+.galeria img {
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    border: 7px solid #fffaf0;
+    outline: 1px solid #c6aa83;
+    box-shadow: 0 4px 12px rgba(81, 67, 55, 0.18);
+}
+
+.confirmacion {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: #f8f1e6;
+    border: 1px solid #c6aa83;
+    box-shadow: 0 5px 20px rgba(81, 67, 55, 0.10);
+}
+
+.confirmacion h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: normal;
+    color: #514337;
+    margin: 20px 0;
+}
+
+.confirmacion p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #514337;
+}
+
+#formulario-confirmacion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: 30px auto 0;
+}
+
+#formulario-confirmacion label {
+    text-align: left;
+    color: #8f704d;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+}
+
+#formulario-confirmacion select,
+#formulario-confirmacion input {
+    padding: 13px;
+    border: 1px solid #c6aa83;
+    background: #fffaf0;
+    color: #514337;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+}
+
+#formulario-confirmacion button {
+    padding: 14px;
+    border: 1px solid #a88b65;
+    background: #a88b65;
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#formulario-confirmacion button:hover {
+    background: #8f704d;
+}
+/* Nombre personalizado del invitado */
+
+.destinatario {
+    margin: 25px auto;
+    padding: 20px 10px;
+    max-width: 430px;
+    text-align: center;
+    border-top: 1px solid rgba(198, 170, 131, 0.65);
+    border-bottom: 1px solid rgba(198, 170, 131, 0.65);
+}
+
+.destinatario-etiqueta {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a88b65;
+    margin-bottom: 12px;
+}
+
+#nombre-invitado {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    font-weight: normal;
+    color: #8f704d;
+    margin: 10px 0;
+    text-shadow: 1px 1px 2px rgba(198, 170, 131, 0.25);
+}
+
+#mensaje-invitacion {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #514337;
+    margin-top: 12px;
+}
+/* Cuenta regresiva */
+.cuenta-regresiva {
+    margin: 35px auto 15px;
+    padding: 25px 15px;
+    max-width: 520px;
+    text-align: center;
+    border-top: 1px solid rgba(198, 170, 131, 0.65);
+    border-bottom: 1px solid rgba(198, 170, 131, 0.65);
+}
+
+.cuenta-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #8f704d;
+    margin-bottom: 22px;
+}
+
+.contador {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.contador-unidad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 65px;
+}
+
+.contador-unidad span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: #8f704d;
+    line-height: 1;
+}
+
+.contador-unidad small {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a88b65;
+    margin-top: 8px;
+}
+
+.cuenta-final {
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    color: #8f704d;
+    margin-top: 22px;
+}
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .portada {
+        padding: 30px 10px;
+    }
+
+    .sobre {
+        width: 280px;
+        height: 190px;
+    }
+
+    .carta {
+        padding: 15px;
+    }
+
+    .carta h1 {
+        font-size: 42px;
+    }
+
+    .anuncio,
+    .historia,
+    .confirmacion {
+        width: 100%;
+        padding: 25px 18px;
+        box-sizing: border-box;
+    }
+
+    .anuncio h1,
+    .historia h2,
+    .confirmacion h2 {
+        font-size: 38px;
+    }
+
+    .galeria {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .galeria img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .contador {
+        gap: 18px;
+    }
+
+    .contador-unidad {
+        min-width: 55px;
+    }
+
+    .contador-unidad span {
+        font-size: 32px;
+    }
+
+    #nombre-invitado {
+        font-size: 36px;
+    }
+
+}
+/* Botón de control de música */
+.control-musica {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 12px 20px;
+    background: #f4eee3;
+    color: #8f704d;
+    border: 1px solid #c6aa83;
+    border-radius: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(81, 67, 55, 0.15);
+    transition: all 0.3s ease;
+}
+
+.control-musica:hover {
+    background: #c6aa83;
+    color: white;
+}
+
+/* COLLAGE DE RECUERDOS */
+
+.intro-galeria {
+    max-width: 550px;
+    margin: 20px auto 35px;
+    font-style: italic;
+}
+
+.collage-amor {
+    max-width: 750px;
+    margin: 45px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, auto);
+    gap: 25px;
+    align-items: center;
+}
+
+.foto-collage {
+    background: #fffdf8;
+    padding: 9px 9px 25px;
+    border: 1px solid #c6aa83;
+    box-shadow: 0 5px 12px rgba(81, 67, 55, 0.18);
+    transition: transform 0.3s ease;
+}
+
+.foto-collage img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.foto-1 { transform: rotate(-5deg); }
+.foto-2 { transform: rotate(4deg); }
+.foto-3 { transform: rotate(3deg); }
+.foto-4 { transform: rotate(-4deg); }
+.foto-5 { transform: rotate(5deg); }
+.foto-6 { transform: rotate(-3deg); }
+.foto-7 { transform: rotate(4deg); }
+.foto-8 { transform: rotate(-5deg); }
+
+.foto-collage:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 2;
+}
+
+.video-collage {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 12px;
+    background: #fdfaf3;
+    border: 2px solid #c6aa83;
+    box-shadow: 0 8px 20px rgba(81, 67, 55, 0.2);
+    text-align: center;
+    z-index: 1;
+}
+
+.video-collage video {
+    width: 100%;
+    display: block;
+    background: #000;
+}
+
+.video-collage p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: #8f704d;
+    margin: 12px 0 3px;
+}
+
+.frase-collage {
+    max-width: 520px;
+    margin: 35px auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.8;
+    color: #8f704d;
+    text-align: center;
+}
