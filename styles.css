@@ -729,16 +729,16 @@ transition: transform 2s ease, opacity 1s ease;
     text-align: center;
 }
 /* Código de vestimenta */
-
 .vestimenta {
-    max-width: 750px;
-    margin: 35px auto;
-    padding: 45px 35px;
-    background: #fdfaf3;
-    border: 1px solid #c6aa83;
-    box-shadow: 0 5px 18px rgba(81, 67, 55, 0.12);
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 55px 30px;
     text-align: center;
-    color: #514337;
+    background: #f8f1e6;
+    border: 1px solid #c6aa83;
+    box-shadow: 0 5px 20px rgba(81, 67, 55, 0.12);
+    position: relative;
+    
 }
 
 .vestimenta h2 {
