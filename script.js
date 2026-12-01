@@ -33,9 +33,6 @@ musicaBoda.play().catch(function(error) {
     setTimeout(function () {
         contenido.classList.remove("oculto");
 
-        contenido.scrollIntoView({
-            behavior: "smooth"
-        });
     }, 1000);
 });
 
