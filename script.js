@@ -244,8 +244,13 @@ formulario.addEventListener("submit", async function(evento) {
             body: datos
         });
 
-       mensajeResultado.textContent =
-    "Tu solicitud fue enviada. Estamos verificando el registro.";
+       if (decision === "No asistirá") {
+    mensajeResultado.textContent =
+        "Tu respuesta fue enviada. Sentimos que no puedas acompañarnos. ¡Gracias por avisarnos! ♡";
+} else {
+    mensajeResultado.textContent =
+        "¡Tu respuesta fue enviada! Y no tan rápido... 😂 No olvides que también tenemos lluvia de sobres. ¡Que no se te quede el sobrecito en casa! 💌";
+}
 
         formulario.querySelector("button[type='submit']").disabled = true;
 
