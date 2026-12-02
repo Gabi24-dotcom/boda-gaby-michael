@@ -55,7 +55,9 @@ respuesta.addEventListener("change", function () {
 });
 // Conectar con la lista de invitados
 const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxpIOwVbSuIrvINmjDnquDfXVM8Pk5mVf32CqgISlbw_gO9rWKbJ_LJki4RtL_CUdmr/exec";
-
+// Fecha de cierre de las confirmaciones
+const fechaCierre = new Date("2026-12-10T00:00:00-05:00");
+const invitacionCerrada = new Date() >= fechaCierre;
 const parametrosURL = new URLSearchParams(window.location.search);
 const codigoInvitacion = parametrosURL.get("codigo");
 
@@ -180,11 +182,27 @@ function manejarFalloConsulta() {
             "No pudimos cargar tu invitación. Por favor, vuelve a intentarlo en unos momentos.";
     }
 }
+if (invitacionCerrada) {
+    nombreInvitado.textContent = "Confirmaciones cerradas";
 
-if (!codigoInvitacion) {
+    mensajeInvitacion.textContent =
+        "Agradecemos de corazón tu interés en acompañarnos. " +
+        "El plazo para confirmar asistencia ha finalizado. " +
+        "¡Nos vemos muy pronto! ♡";
+
+    const formularioCerrado =
+        document.querySelector("#formulario-confirmacion");
+
+    if (formularioCerrado) {
+        formularioCerrado.style.display = "none";
+    }
+
+} else if (!codigoInvitacion) {
     nombreInvitado.textContent = "Invitación no identificada";
+
     mensajeInvitacion.textContent =
         "Por favor, utiliza el enlace personal que recibiste.";
+
 } else {
     consultarInvitacion();
 }
